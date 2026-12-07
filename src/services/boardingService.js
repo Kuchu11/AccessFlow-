@@ -1,3 +1,5 @@
+import { registerMovement } from './historyService'
+
 const STORAGE_KEY = 'accessflow-balances'
 
 const initialBalances = {
@@ -5,6 +7,12 @@ const initialBalances = {
   studentCredit: 1200,
   transport: 5000,
   single: 2160
+}
+
+const cardNames = {
+  student: 'Carteira Estudantil',
+  transport: 'Vale-Transporte',
+  single: 'Bilhete Único'
 }
 
 export function getBalances() {
@@ -31,7 +39,19 @@ export function validateBoarding(cardId) {
 
   balances[cardId] -= cost
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(balances))
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(balances)
+  )
+
+  registerMovement({
+    type: 'trip',
+    title: 'Embarque por aproximação',
+    description: cardId === 'student'
+      ? 'Passe Livre · NFC'
+      : `${cardNames[cardId]} · NFC`,
+    amount: cardId === 'student' ? 0 : cost
+  })
 
   return {
     approved: true,
@@ -49,11 +69,23 @@ export function rechargeCard(cardId, amount) {
   }
 
   const balances = getBalances()
-  const key = cardId === 'student' ? 'studentCredit' : 'single'
+  const key = cardId === 'student'
+    ? 'studentCredit'
+    : 'single'
 
   balances[key] += amount
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(balances))
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(balances)
+  )
+
+  registerMovement({
+    type: 'recharge',
+    title: 'Recarga de cartão',
+    description: cardNames[cardId],
+    amount
+  })
 
   return true
 }
