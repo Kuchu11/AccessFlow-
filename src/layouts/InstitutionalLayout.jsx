@@ -22,6 +22,10 @@ const managerNavigation = [
   {
     path: '/gestor',
     label: 'Auditoria'
+  },
+  {
+    path: '/gestor/relatorios',
+    label: 'Relatórios regulatórios'
   }
 ]
 
@@ -103,16 +107,18 @@ function InstitutionalLayout({
 
         <div className="institutional-user">
           <div className="institutional-avatar">
-            {isOperator ? 'RM' : 'F'}
+            {isOperator ? 'RM' : 'FL'}
           </div>
 
           <div>
             <strong>
-              {isOperator ? 'Roberto Mendes' : 'Fernanda'}
+              {isOperator ? 'Roberto Mendes' : 'Fernanda Lima'}
             </strong>
 
             <span>
-              {isOperator ? 'Operadora A' : 'Etufor'}
+              {isOperator
+                ? 'Operadora A'
+                : 'Órgão gestor de mobilidade'}
             </span>
           </div>
         </div>
