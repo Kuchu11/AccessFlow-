@@ -1,50 +1,257 @@
-.app {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-primary);
-  padding: 24px;
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
-.brand {
+.mobile-layout {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
+  background: var(--color-surface);
+  position: relative;
 }
 
-.brand-icon {
-  width: 80px;
-  height: 80px;
+.mobile-content {
+  flex: 1;
+}
+
+.wallet-page {
+  padding: 58px 20px 32px;
+}
+
+.wallet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.wallet-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.wallet-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--color-border);
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.add-card-button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.wallet-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.transport-card {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: none;
+  border-radius: 21px;
+  padding: 20px 22px;
+  color: #FFFFFF;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(23, 23, 53, 0.12);
+}
+
+.transport-card + .transport-card {
+  margin-top: -148px;
+}
+
+.transport-card.expanded {
+  min-height: 226px;
+  box-shadow: 0 12px 24px rgba(23, 23, 53, 0.18);
+}
+
+.transport-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.transport-card-header p,
+.card-balance p {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.transport-card-header h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.transport-card-header svg {
+  flex-shrink: 0;
+}
+
+.nfc-icon {
+  transform: rotate(90deg);
+}
+
+.transport-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-balance strong {
+  font-size: 23px;
+  font-weight: 700;
+  display: block;
+  margin-top: 3px;
+}
+
+.card-identification {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.23);
+}
+
+.card-avatar {
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   background: var(--color-secondary);
   color: var(--color-primary);
-  border-radius: var(--radius-lg);
-  font-size: 32px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
 }
 
-.brand h1 {
-  color: #FFFFFF;
-  font-size: clamp(36px, 8vw, 56px);
-  font-weight: 800;
-  letter-spacing: -2px;
+.wallet-instruction {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 24px;
 }
 
-.brand h1 span {
-  color: var(--color-secondary);
+.bottom-navigation {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+  z-index: 10;
 }
 
-.brand h2 {
-  color: var(--color-secondary);
-  font-size: 22px;
+.navigation-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 400;
 }
 
-.brand p {
-  color: #C5C7D5;
-  font-size: 15px;
-  line-height: 1.6;
+.navigation-item.active {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.temporary-page {
+  padding: 40px 24px;
+}
+
+.temporary-page h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.temporary-page p {
+  color: var(--color-muted);
+  margin-bottom: 24px;
+}
+
+.temporary-page a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 431px) {
+  .mobile-layout {
+    box-shadow: 0 0 40px rgba(23, 23, 53, 0.08);
+  }
+}
+
+@media (max-width: 360px) {
+  .wallet-page {
+    padding: 40px 16px 24px;
+  }
+
+  .wallet-header h1 {
+    font-size: 26px;
+  }
+
+  .transport-card {
+    padding: 20px 16px;
+  }
+
+  .transport-card-header h2 {
+    font-size: 17px;
+  }
+
+  .card-balance strong {
+    font-size: 19px;
+  }
+
+  .card-avatar {
+    width: 36px;
+    height: 36px;
+  }
 }
