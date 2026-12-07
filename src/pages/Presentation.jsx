@@ -1,13 +1,18 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Nfc,
   Smartphone,
   BusFront,
   ShieldCheck,
-  ArrowRight
+  ArrowRight,
+  RotateCcw
 } from 'lucide-react'
 
+import { resetDemo } from '../services/demoService'
+
 import '../styles/presentation.css'
+import '../styles/demo.css'
 
 const environments = [
   {
@@ -31,6 +36,18 @@ const environments = [
 ]
 
 function Presentation() {
+  const [showConfirmation, setShowConfirmation] = useState(false)
+  const [error, setError] = useState('')
+
+  function handleReset() {
+    try {
+      resetDemo()
+      window.location.reload()
+    } catch {
+      setError('Não foi possível restaurar a demonstração.')
+    }
+  }
+
   return (
     <main className="presentation-page">
       <header className="presentation-header">
@@ -100,6 +117,57 @@ function Presentation() {
           embarque ou operação institucional é realizado
           de forma real.
         </p>
+
+        <div className="demo-reset">
+          <button
+            type="button"
+            className="demo-reset-button"
+            aria-expanded={showConfirmation}
+            onClick={() => {
+              setError('')
+              setShowConfirmation(previous => !previous)
+            }}
+          >
+            <RotateCcw size={17} />
+            Restaurar demonstração
+          </button>
+
+          {showConfirmation && (
+            <section className="demo-confirmation">
+              <h3>Restaurar dados iniciais?</h3>
+
+              <p>
+                Os saldos, movimentações, cadastros,
+                bloqueios e preferências desta demonstração
+                serão reiniciados.
+              </p>
+
+              {error && (
+                <p className="demo-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <div className="demo-confirmation-actions">
+                <button
+                  type="button"
+                  className="demo-cancel"
+                  onClick={() => setShowConfirmation(false)}
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="button"
+                  className="demo-confirm"
+                  onClick={handleReset}
+                >
+                  Restaurar
+                </button>
+              </div>
+            </section>
+          )}
+        </div>
       </section>
     </main>
   )
