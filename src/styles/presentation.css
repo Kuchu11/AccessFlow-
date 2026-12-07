@@ -153,28 +153,6 @@
   margin-top: 32px;
 }
 
-.presentation-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-  border-top: 1px solid #41415B;
-  padding-top: 24px;
-}
-
-.presentation-footer strong {
-  color: #FFC629;
-  font-size: 14px;
-}
-
-.presentation-footer p,
-.presentation-footer span {
-  color: #A3A8B8;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
 @media (hover: hover) {
   .presentation-environment:hover {
     transform: translateY(-5px);

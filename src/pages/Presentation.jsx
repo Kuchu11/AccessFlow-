@@ -101,17 +101,6 @@ function Presentation() {
           de forma real.
         </p>
       </section>
-
-      <footer className="presentation-footer">
-        <strong>AccessFlow · 2026.2</strong>
-
-        <p>
-          Projeto Aplicado de Desenvolvimento de Software
-          · Universidade de Fortaleza
-        </p>
-
-        <span>Ismael · Sálua · Suyane · Wesley</span>
-      </footer>
     </main>
   )
 }
