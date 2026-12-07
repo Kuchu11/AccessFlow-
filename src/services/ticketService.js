@@ -1,3 +1,5 @@
+import { registerMovement } from './historyService'
+
 const STORAGE_KEY = 'accessflow-tickets'
 
 export const TICKET_PRICE = 540
@@ -17,6 +19,15 @@ export function purchaseTickets(quantity) {
 
   localStorage.setItem(STORAGE_KEY, String(total))
 
+  registerMovement({
+    type: 'recharge',
+    title: 'Compra de passagens',
+    description: `${quantity} ${
+      quantity === 1 ? 'passagem avulsa' : 'passagens avulsas'
+    } · Pix`,
+    amount: quantity * TICKET_PRICE
+  })
+
   return total
 }
 
@@ -32,7 +43,17 @@ export function consumeTicket() {
 
   const remaining = quantity - 1
 
-  localStorage.setItem(STORAGE_KEY, String(remaining))
+  localStorage.setItem(
+    STORAGE_KEY,
+    String(remaining)
+  )
+
+  registerMovement({
+    type: 'trip',
+    title: 'Embarque por QR Code',
+    description: 'Passagem avulsa',
+    amount: TICKET_PRICE
+  })
 
   return {
     approved: true,
