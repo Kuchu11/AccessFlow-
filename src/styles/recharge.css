@@ -1,0 +1,323 @@
+.recharge-page {
+  padding: 48px 20px 20px;
+  background: var(--color-background);
+  min-height: 100%;
+}
+
+.recharge-page h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 16px;
+}
+
+.recharge-ticket-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  text-align: left;
+}
+
+.recharge-ticket-link svg {
+  flex-shrink: 0;
+}
+
+.recharge-ticket-link strong {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.recharge-group {
+  margin-top: 18px;
+}
+
+.recharge-group h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+.recharge-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.recharge-option {
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.recharge-option.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.recharge-cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 13px;
+  text-align: left;
+  min-height: 104px;
+}
+
+.recharge-card-color {
+  width: 40px;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.recharge-cards strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recharge-cards small {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.recharge-cards .selected small {
+  color: #C5C7D5;
+}
+
+.recharge-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.recharge-amounts button {
+  min-height: 50px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.recharge-custom-label {
+  display: block;
+  font-size: 11px;
+  color: var(--color-muted);
+  margin: 12px 0 7px;
+}
+
+.recharge-input {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.recharge-input input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.recharge-input:focus-within {
+  border-color: var(--color-single);
+}
+
+.recharge-error {
+  color: var(--color-error);
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.recharge-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recharge-methods button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 52px;
+}
+
+.recharge-methods strong {
+  font-size: 13px;
+}
+
+.payment-radio {
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.selected .payment-radio {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.recharge-continue {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 30px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 24px;
+}
+
+.recharge-continue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.payment-page {
+  padding: 48px 20px 28px;
+  background: var(--color-background);
+}
+
+.payment-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-header button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: none;
+  border-radius: 50%;
+}
+
+.payment-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.payment-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.payment-content h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.payment-content p {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.payment-qr {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.payment-qr svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.payment-expiration {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.payment-copy {
+  width: 100%;
+  min-height: 48px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 30px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.payment-code {
+  width: 100%;
+  overflow-wrap: anywhere;
+  background: var(--color-surface);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.payment-card-icon {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 24px;
+}
+
+.payment-simulation {
+  align-self: center;
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.payment-simulation button {
+  border: 1px dashed var(--color-muted);
+  border-radius: 10px;
+  padding: 12px 15px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.payment-simulation button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+  .recharge-page,
+  .payment-page {
+    padding: 32px 16px 20px;
+  }
+
+  .recharge-cards button {
+    padding: 10px;
+  }
+
+  .recharge-cards strong {
+    font-size: 11px;
+  }
+}
