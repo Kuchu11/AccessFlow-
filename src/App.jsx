@@ -1,15 +1,55 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Link
+} from 'react-router-dom'
+import MobileLayout from './layouts/MobileLayout'
+import Wallet from './pages/Wallet'
 import './App.css'
+
+function TemporaryPage({ title }) {
+  return (
+    <section className="temporary-page">
+      <h1>{title}</h1>
+      <p>Funcionalidade em desenvolvimento.</p>
+      <Link to="/">Voltar para carteira</Link>
+    </section>
+  )
+}
 
 function App() {
   return (
-    <main className="app">
-      <div className="brand">
-        <div className="brand-icon">AF</div>
-        <h1>Access<span>Flow</span></h1>
-        <h2>O celular é o passe.</h2>
-        <p>Uma nova experiência de mobilidade urbana.</p>
-      </div>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MobileLayout />}>
+          <Route index element={<Wallet />} />
+          <Route
+            path="viagens"
+            element={<TemporaryPage title="Viagens" />}
+          />
+          <Route
+            path="recarga"
+            element={<TemporaryPage title="Recarga" />}
+          />
+          <Route
+            path="perfil"
+            element={<TemporaryPage title="Perfil" />}
+          />
+          <Route
+            path="cadastro"
+            element={<TemporaryPage title="Cadastro" />}
+          />
+          <Route
+            path="embarque/:cardId"
+            element={<TemporaryPage title="Embarque" />}
+          />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
