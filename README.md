@@ -206,5 +206,18 @@ Graduando em Análise e Desenvolvimento de Sistemas — Universidade de Fortalez
 [GitHub](https://github.com/Kuchu11)
 
 ---
+## 🌐 Demonstração online
+
+Explore o AccessFlow e conheça seus três ambientes interativos.
+
+[![Acessar demonstração](https://img.shields.io/badge/Acessar_demonstração-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://accessflow-tau.vercel.app/apresentacao)
+
+| Ambiente | Acesso |
+|---|---|
+| Passageiro | [Carteira digital](https://accessflow-tau.vercel.app/) |
+| Operadora | [Painel operacional](https://accessflow-tau.vercel.app/operadora) |
+| Órgão gestor | [Painel de auditoria](https://accessflow-tau.vercel.app/gestor) |
+
+Não é necessário realizar cadastro ou instalar aplicativos para explorar a demonstração.
 
 **AccessFlow — O celular é o passe.**
