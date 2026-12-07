@@ -1,4 +1,5 @@
 import { registerMovement } from './historyService'
+import { isCardBlocked } from './securityService'
 
 const STORAGE_KEY = 'accessflow-balances'
 
@@ -24,6 +25,13 @@ export function getBalances() {
 }
 
 export function validateBoarding(cardId) {
+  if (isCardBlocked(cardId)) {
+    return {
+      approved: false,
+      message: 'Este cartão está bloqueado.'
+    }
+  }
+
   const balances = getBalances()
   const cost = cardId === 'student' ? 1 : 540
 
