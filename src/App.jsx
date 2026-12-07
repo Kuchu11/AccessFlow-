@@ -14,6 +14,7 @@ import TicketBoarding from './pages/TicketBoarding'
 import Recharge from './pages/Recharge'
 import Payment from './pages/Payment'
 import Trips from './pages/Trips'
+import Register from './pages/Register'
 import './App.css'
 
 function TemporaryPage({ title }) {
@@ -47,12 +48,12 @@ function App() {
             path="perfil"
             element={<TemporaryPage title="Perfil" />}
           />
-
-          <Route
-            path="cadastro"
-            element={<TemporaryPage title="Cadastro" />}
-          />
         </Route>
+
+        <Route
+          path="cadastro"
+          element={<Register />}
+        />
 
         <Route
           path="embarque/ticket"
