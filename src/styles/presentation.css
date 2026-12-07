@@ -1,0 +1,227 @@
+.presentation-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #171735;
+  color: #FFFFFF;
+  padding: 28px 6%;
+}
+
+.presentation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.presentation-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.presentation-logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #FFC629;
+  color: #171735;
+}
+
+.presentation-brand strong {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.presentation-academic {
+  color: #C5C7D5;
+  font-size: 12px;
+}
+
+.presentation-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 0 40px;
+}
+
+.presentation-introduction {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.presentation-category {
+  color: #FFC629;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.presentation-introduction h1 {
+  color: #FFC629;
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin: 16px 0 20px;
+}
+
+.presentation-introduction p {
+  max-width: 660px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #C5C7D5;
+}
+
+.presentation-section-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.presentation-environments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.presentation-environment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px;
+  border: 1px solid #41415B;
+  border-radius: 20px;
+  background: #262641;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.presentation-environment-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(255, 198, 41, 0.1);
+  color: #FFC629;
+}
+
+.presentation-environment h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.presentation-environment p {
+  color: #C5C7D5;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.presentation-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #FFC629;
+  color: #171735;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.presentation-button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+.presentation-notice {
+  text-align: center;
+  color: #A3A8B8;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 32px;
+}
+
+.presentation-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  border-top: 1px solid #41415B;
+  padding-top: 24px;
+}
+
+.presentation-footer strong {
+  color: #FFC629;
+  font-size: 14px;
+}
+
+.presentation-footer p,
+.presentation-footer span {
+  color: #A3A8B8;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (hover: hover) {
+  .presentation-environment:hover {
+    transform: translateY(-5px);
+    border-color: #FFC629;
+  }
+
+  .presentation-button:hover {
+    background: #FFD65D;
+  }
+}
+
+@media (max-width: 900px) {
+  .presentation-environments {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .presentation-content {
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .presentation-page {
+    padding: 20px;
+  }
+
+  .presentation-academic {
+    display: none;
+  }
+
+  .presentation-brand strong {
+    font-size: 20px;
+  }
+
+  .presentation-environment {
+    padding: 22px;
+  }
+
+  .presentation-introduction p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-environment {
+    transition: none;
+  }
+}
