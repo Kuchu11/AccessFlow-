@@ -22,6 +22,8 @@ import Security from './pages/Security'
 import Profile from './pages/Profile'
 import OperatorDashboard from './pages/OperatorDashboard'
 import OperatorRecharges from './pages/OperatorRecharges'
+import ManagerDashboard from './pages/ManagerDashboard'
+import RegulatoryReports from './pages/RegulatoryReports'
 
 import {
   getPreferences,
@@ -130,17 +132,11 @@ function App() {
             />
           }
         >
-          <Route
-            index
-            element={
-              <section className="dashboard-panel">
-                <header className="dashboard-panel-header">
-                  <h2>Auditoria</h2>
-                </header>
+          <Route index element={<ManagerDashboard />} />
 
-                <p>Painel em desenvolvimento.</p>
-              </section>
-            }
+          <Route
+            path="relatorios"
+            element={<RegulatoryReports />}
           />
         </Route>
 
