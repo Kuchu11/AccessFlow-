@@ -13,6 +13,7 @@ import {
 } from 'react-router-dom'
 
 import MobileLayout from './layouts/MobileLayout'
+import DemoNavigation from './components/DemoNavigation'
 import Wallet from './pages/Wallet'
 
 import {
@@ -105,109 +106,111 @@ function App() {
     <BrowserRouter>
       <Suspense fallback={<LoadingScreen />}>
         <Routes>
-          <Route element={<MobileLayout />}>
-            <Route index element={<Wallet />} />
-
-            <Route
-              path="viagens"
-              element={<Trips />}
-            />
-
-            <Route
-              path="recarga"
-              element={<Recharge />}
-            />
-
-            <Route
-              path="perfil"
-              element={
-                <Profile
-                  preferences={preferences}
-                  onPreferencesChange={setPreferences}
-                />
-              }
-            />
-          </Route>
-
           <Route
             path="apresentacao"
             element={<Presentation />}
           />
 
-          <Route
-            path="cadastro"
-            element={<Register />}
-          />
+          <Route element={<DemoNavigation />}>
+            <Route element={<MobileLayout />}>
+              <Route index element={<Wallet />} />
 
-          <Route
-            path="embarque/:cardId"
-            element={<BoardingAccess />}
-          />
-
-          <Route
-            path="passagens"
-            element={<TicketPurchase />}
-          />
-
-          <Route
-            path="pagamento"
-            element={<Payment />}
-          />
-
-          <Route
-            path="bloqueio"
-            element={<Security key="block" mode="block" />}
-          />
-
-          <Route
-            path="segunda-via"
-            element={
-              <Security
-                key="replacement"
-                mode="replacement"
+              <Route
+                path="viagens"
+                element={<Trips />}
               />
-            }
-          />
 
-          <Route
-            path="operadora"
-            element={
-              <InstitutionalLayout
-                role="operator"
-                preferences={preferences}
-                onPreferencesChange={setPreferences}
+              <Route
+                path="recarga"
+                element={<Recharge />}
               />
-            }
-          >
-            <Route index element={<OperatorDashboard />} />
+
+              <Route
+                path="perfil"
+                element={
+                  <Profile
+                    preferences={preferences}
+                    onPreferencesChange={setPreferences}
+                  />
+                }
+              />
+            </Route>
 
             <Route
-              path="recargas"
-              element={<OperatorRecharges />}
+              path="cadastro"
+              element={<Register />}
             />
-          </Route>
-
-          <Route
-            path="gestor"
-            element={
-              <InstitutionalLayout
-                role="manager"
-                preferences={preferences}
-                onPreferencesChange={setPreferences}
-              />
-            }
-          >
-            <Route index element={<ManagerDashboard />} />
 
             <Route
-              path="relatorios"
-              element={<RegulatoryReports />}
+              path="embarque/:cardId"
+              element={<BoardingAccess />}
             />
+
+            <Route
+              path="passagens"
+              element={<TicketPurchase />}
+            />
+
+            <Route
+              path="pagamento"
+              element={<Payment />}
+            />
+
+            <Route
+              path="bloqueio"
+              element={<Security key="block" mode="block" />}
+            />
+
+            <Route
+              path="segunda-via"
+              element={
+                <Security
+                  key="replacement"
+                  mode="replacement"
+                />
+              }
+            />
+
+            <Route
+              path="operadora"
+              element={
+                <InstitutionalLayout
+                  role="operator"
+                  preferences={preferences}
+                  onPreferencesChange={setPreferences}
+                />
+              }
+            >
+              <Route index element={<OperatorDashboard />} />
+
+              <Route
+                path="recargas"
+                element={<OperatorRecharges />}
+              />
+            </Route>
+
+            <Route
+              path="gestor"
+              element={
+                <InstitutionalLayout
+                  role="manager"
+                  preferences={preferences}
+                  onPreferencesChange={setPreferences}
+                />
+              }
+            >
+              <Route index element={<ManagerDashboard />} />
+
+              <Route
+                path="relatorios"
+                element={<RegulatoryReports />}
+              />
+            </Route>
           </Route>
 
           <Route
             path="*"
-            element={<Navigate to="/" replace />}
+            element={<Navigate to="/apresentacao" replace />}
           />
         </Routes>
       </Suspense>
