@@ -8,7 +8,10 @@ import {
 } from 'react-router-dom'
 
 import MobileLayout from './layouts/MobileLayout'
+import InstitutionalLayout from './layouts/InstitutionalLayout'
+
 import BoardingAccess from './components/BoardingAccess'
+
 import Wallet from './pages/Wallet'
 import TicketPurchase from './pages/TicketPurchase'
 import Recharge from './pages/Recharge'
@@ -17,6 +20,8 @@ import Trips from './pages/Trips'
 import Register from './pages/Register'
 import Security from './pages/Security'
 import Profile from './pages/Profile'
+import OperatorDashboard from './pages/OperatorDashboard'
+import OperatorRecharges from './pages/OperatorRecharges'
 
 import {
   getPreferences,
@@ -96,6 +101,48 @@ function App() {
             />
           }
         />
+
+        <Route
+          path="operadora"
+          element={
+            <InstitutionalLayout
+              role="operator"
+              preferences={preferences}
+              onPreferencesChange={setPreferences}
+            />
+          }
+        >
+          <Route index element={<OperatorDashboard />} />
+
+          <Route
+            path="recargas"
+            element={<OperatorRecharges />}
+          />
+        </Route>
+
+        <Route
+          path="gestor"
+          element={
+            <InstitutionalLayout
+              role="manager"
+              preferences={preferences}
+              onPreferencesChange={setPreferences}
+            />
+          }
+        >
+          <Route
+            index
+            element={
+              <section className="dashboard-panel">
+                <header className="dashboard-panel-header">
+                  <h2>Auditoria</h2>
+                </header>
+
+                <p>Painel em desenvolvimento.</p>
+              </section>
+            }
+          />
+        </Route>
 
         <Route
           path="*"
