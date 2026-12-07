@@ -1,4 +1,9 @@
-import { useEffect, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useState
+} from 'react'
 
 import {
   BrowserRouter,
@@ -8,22 +13,7 @@ import {
 } from 'react-router-dom'
 
 import MobileLayout from './layouts/MobileLayout'
-import InstitutionalLayout from './layouts/InstitutionalLayout'
-
-import BoardingAccess from './components/BoardingAccess'
-
 import Wallet from './pages/Wallet'
-import TicketPurchase from './pages/TicketPurchase'
-import Recharge from './pages/Recharge'
-import Payment from './pages/Payment'
-import Trips from './pages/Trips'
-import Register from './pages/Register'
-import Security from './pages/Security'
-import Profile from './pages/Profile'
-import OperatorDashboard from './pages/OperatorDashboard'
-import OperatorRecharges from './pages/OperatorRecharges'
-import ManagerDashboard from './pages/ManagerDashboard'
-import RegulatoryReports from './pages/RegulatoryReports'
 
 import {
   getPreferences,
@@ -32,6 +22,75 @@ import {
 
 import './App.css'
 import './styles/theme.css'
+
+const InstitutionalLayout = lazy(
+  () => import('./layouts/InstitutionalLayout')
+)
+
+const BoardingAccess = lazy(
+  () => import('./components/BoardingAccess')
+)
+
+const Presentation = lazy(
+  () => import('./pages/Presentation')
+)
+
+const TicketPurchase = lazy(
+  () => import('./pages/TicketPurchase')
+)
+
+const Recharge = lazy(
+  () => import('./pages/Recharge')
+)
+
+const Payment = lazy(
+  () => import('./pages/Payment')
+)
+
+const Trips = lazy(
+  () => import('./pages/Trips')
+)
+
+const Register = lazy(
+  () => import('./pages/Register')
+)
+
+const Security = lazy(
+  () => import('./pages/Security')
+)
+
+const Profile = lazy(
+  () => import('./pages/Profile')
+)
+
+const OperatorDashboard = lazy(
+  () => import('./pages/OperatorDashboard')
+)
+
+const OperatorRecharges = lazy(
+  () => import('./pages/OperatorRecharges')
+)
+
+const ManagerDashboard = lazy(
+  () => import('./pages/ManagerDashboard')
+)
+
+const RegulatoryReports = lazy(
+  () => import('./pages/RegulatoryReports')
+)
+
+function LoadingScreen() {
+  return (
+    <main
+      role="status"
+      className="temporary-page"
+      style={{ textAlign: 'center', paddingTop: '80px' }}
+    >
+      <h1>AccessFlow</h1>
+      <p>Carregando...</p>
+    </main>
+  )
+}
 
 function App() {
   const [preferences, setPreferences] = useState(getPreferences)
@@ -44,107 +103,114 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<MobileLayout />}>
-          <Route index element={<Wallet />} />
+      <Suspense fallback={<LoadingScreen />}>
+        <Routes>
+          <Route element={<MobileLayout />}>
+            <Route index element={<Wallet />} />
+
+            <Route
+              path="viagens"
+              element={<Trips />}
+            />
+
+            <Route
+              path="recarga"
+              element={<Recharge />}
+            />
+
+            <Route
+              path="perfil"
+              element={
+                <Profile
+                  preferences={preferences}
+                  onPreferencesChange={setPreferences}
+                />
+              }
+            />
+          </Route>
 
           <Route
-            path="viagens"
-            element={<Trips />}
+            path="apresentacao"
+            element={<Presentation />}
           />
 
           <Route
-            path="recarga"
-            element={<Recharge />}
+            path="cadastro"
+            element={<Register />}
           />
 
           <Route
-            path="perfil"
+            path="embarque/:cardId"
+            element={<BoardingAccess />}
+          />
+
+          <Route
+            path="passagens"
+            element={<TicketPurchase />}
+          />
+
+          <Route
+            path="pagamento"
+            element={<Payment />}
+          />
+
+          <Route
+            path="bloqueio"
+            element={<Security key="block" mode="block" />}
+          />
+
+          <Route
+            path="segunda-via"
             element={
-              <Profile
+              <Security
+                key="replacement"
+                mode="replacement"
+              />
+            }
+          />
+
+          <Route
+            path="operadora"
+            element={
+              <InstitutionalLayout
+                role="operator"
                 preferences={preferences}
                 onPreferencesChange={setPreferences}
               />
             }
-          />
-        </Route>
+          >
+            <Route index element={<OperatorDashboard />} />
 
-        <Route
-          path="cadastro"
-          element={<Register />}
-        />
-
-        <Route
-          path="embarque/:cardId"
-          element={<BoardingAccess />}
-        />
-
-        <Route
-          path="passagens"
-          element={<TicketPurchase />}
-        />
-
-        <Route
-          path="pagamento"
-          element={<Payment />}
-        />
-
-        <Route
-          path="bloqueio"
-          element={<Security key="block" mode="block" />}
-        />
-
-        <Route
-          path="segunda-via"
-          element={
-            <Security
-              key="replacement"
-              mode="replacement"
+            <Route
+              path="recargas"
+              element={<OperatorRecharges />}
             />
-          }
-        />
-
-        <Route
-          path="operadora"
-          element={
-            <InstitutionalLayout
-              role="operator"
-              preferences={preferences}
-              onPreferencesChange={setPreferences}
-            />
-          }
-        >
-          <Route index element={<OperatorDashboard />} />
+          </Route>
 
           <Route
-            path="recargas"
-            element={<OperatorRecharges />}
-          />
-        </Route>
+            path="gestor"
+            element={
+              <InstitutionalLayout
+                role="manager"
+                preferences={preferences}
+                onPreferencesChange={setPreferences}
+              />
+            }
+          >
+            <Route index element={<ManagerDashboard />} />
 
-        <Route
-          path="gestor"
-          element={
-            <InstitutionalLayout
-              role="manager"
-              preferences={preferences}
-              onPreferencesChange={setPreferences}
+            <Route
+              path="relatorios"
+              element={<RegulatoryReports />}
             />
-          }
-        >
-          <Route index element={<ManagerDashboard />} />
+          </Route>
 
           <Route
-            path="relatorios"
-            element={<RegulatoryReports />}
+            path="*"
+            element={<Navigate to="/" replace />}
           />
-        </Route>
-
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
-      </Routes>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }
