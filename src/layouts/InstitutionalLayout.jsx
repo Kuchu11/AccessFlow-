@@ -1,5 +1,4 @@
 import {
-  Link,
   NavLink,
   Outlet
 } from 'react-router-dom'
@@ -53,11 +52,7 @@ function InstitutionalLayout({
   return (
     <div className="institutional-layout">
       <header className="institutional-header">
-        <Link
-          to="/"
-          className="institutional-brand"
-          aria-label="AccessFlow - Voltar para carteira"
-        >
+        <div className="institutional-brand">
           <span className="institutional-logo">
             <Nfc size={23} />
           </span>
@@ -67,7 +62,7 @@ function InstitutionalLayout({
           <span className="institutional-brand-description">
             Painel de acompanhamento
           </span>
-        </Link>
+        </div>
 
         <nav
           className="institutional-roles"
