@@ -2,21 +2,27 @@ const STORAGE_KEY = 'accessflow-balances'
 
 const initialBalances = {
   student: 2,
+  studentCredit: 1200,
   transport: 5000,
-  single: 2000
+  single: 2160
 }
 
 export function getBalances() {
   const stored = localStorage.getItem(STORAGE_KEY)
 
-  return stored ? JSON.parse(stored) : { ...initialBalances }
+  return stored
+    ? { ...initialBalances, ...JSON.parse(stored) }
+    : { ...initialBalances }
 }
 
 export function validateBoarding(cardId) {
   const balances = getBalances()
   const cost = cardId === 'student' ? 1 : 540
 
-  if (!Object.hasOwn(balances, cardId) || balances[cardId] < cost) {
+  if (
+    !['student', 'transport', 'single'].includes(cardId) ||
+    balances[cardId] < cost
+  ) {
     return {
       approved: false,
       message: 'Saldo insuficiente para embarque.'
@@ -31,6 +37,25 @@ export function validateBoarding(cardId) {
     approved: true,
     balance: balances[cardId]
   }
+}
+
+export function rechargeCard(cardId, amount) {
+  if (
+    !['student', 'single'].includes(cardId) ||
+    !Number.isSafeInteger(amount) ||
+    amount < 500
+  ) {
+    return false
+  }
+
+  const balances = getBalances()
+  const key = cardId === 'student' ? 'studentCredit' : 'single'
+
+  balances[key] += amount
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(balances))
+
+  return true
 }
 
 export function formatBalance(cardId, balance) {
