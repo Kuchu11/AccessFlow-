@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -5,8 +6,10 @@ import {
   Navigate,
   Link
 } from 'react-router-dom'
+
 import MobileLayout from './layouts/MobileLayout'
 import Wallet from './pages/Wallet'
+import Boarding from './pages/Boarding'
 import './App.css'
 
 function TemporaryPage({ title }) {
@@ -25,29 +28,42 @@ function App() {
       <Routes>
         <Route element={<MobileLayout />}>
           <Route index element={<Wallet />} />
+
           <Route
             path="viagens"
             element={<TemporaryPage title="Viagens" />}
           />
+
           <Route
             path="recarga"
             element={<TemporaryPage title="Recarga" />}
           />
+
           <Route
             path="perfil"
             element={<TemporaryPage title="Perfil" />}
           />
+
           <Route
             path="cadastro"
             element={<TemporaryPage title="Cadastro" />}
           />
+
           <Route
-            path="embarque/:cardId"
-            element={<TemporaryPage title="Embarque" />}
+            path="embarque/ticket"
+            element={<TemporaryPage title="QR Code de embarque" />}
           />
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="embarque/:cardId"
+          element={<Boarding />}
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </BrowserRouter>
   )
