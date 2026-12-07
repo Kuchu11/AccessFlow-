@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #101426;
+  --color-surface: #1B2035;
+  --color-text: #FFFFFF;
+  --color-muted: #A3A8B8;
+  --color-border: #30364D;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] body {
+  background: #0B0E1A;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .mobile-layout {
+  background: var(--color-background);
+}
+
+:root[data-theme="dark"] .bottom-navigation {
+  background: var(--color-background);
+  border-color: var(--color-border);
+}
+
+:root[data-theme="dark"] .connection-status {
+  background: var(--color-surface);
+}
+
+:root[data-theme="dark"] .add-card-button,
+:root[data-theme="dark"] .boarding-close,
+:root[data-theme="dark"] .register-back,
+:root[data-theme="dark"] .security-back {
+  background: var(--color-surface);
+}
+
+:root[data-theme="dark"] .transport-card {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .boarding-primary-button,
+:root[data-theme="dark"] .ticket-primary-button,
+:root[data-theme="dark"] .recharge-continue,
+:root[data-theme="dark"] .register-primary-button,
+:root[data-theme="dark"] .security-primary,
+:root[data-theme="dark"] .ticket-action-link {
+  background: #3159C7;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .security-primary.danger {
+  background: #BE3026;
+}
+
+:root[data-theme="dark"] .ticket-quantities button.selected,
+:root[data-theme="dark"] .recharge-option.selected,
+:root[data-theme="dark"] .trips-periods button.selected {
+  background: #3159C7;
+  border-color: #3159C7;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .boarding-symbol.waiting {
+  background: rgba(22, 139, 152, 0.15);
+  color: #5CC8D4;
+  border-color: rgba(22, 139, 152, 0.4);
+}
+
+:root[data-theme="dark"] .trips-page .income,
+:root[data-theme="dark"] .register-information svg,
+:root[data-theme="dark"] .security-information svg,
+:root[data-theme="dark"] .security-request svg {
+  color: #57D69B;
+}
+
+:root[data-theme="dark"] .trips-page .expense,
+:root[data-theme="dark"] .profile-action.danger,
+:root[data-theme="dark"] .profile-card-status.blocked,
+:root[data-theme="dark"] .recharge-error,
+:root[data-theme="dark"] .register-error {
+  color: #FF8580;
+}
+
+:root[data-theme="dark"] .security-notice {
+  background: rgba(25, 118, 74, 0.2);
+  color: #57D69B;
+}
+
+:root[data-theme="dark"] .trip-pending {
+  background: rgba(255, 198, 41, 0.15);
+  color: #FFC629;
+}
+
+:root[data-theme="dark"] .register-option:hover,
+:root[data-theme="dark"] .profile-action:hover {
+  background: #252B43;
+}
+
+:root[data-theme="dark"] .recharge-cards .selected small {
+  color: #E1E7FF;
+}
+
+:root[data-theme="dark"] .ticket-qr,
+:root[data-theme="dark"] .payment-qr {
+  background: #FFFFFF;
+}

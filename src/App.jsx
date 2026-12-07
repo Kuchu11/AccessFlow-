@@ -1,11 +1,11 @@
+import { useEffect, useState } from 'react'
+
 import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
-  Link
+  Navigate
 } from 'react-router-dom'
-import { LockKeyhole, FileText } from 'lucide-react'
 
 import MobileLayout from './layouts/MobileLayout'
 import BoardingAccess from './components/BoardingAccess'
@@ -16,33 +16,25 @@ import Payment from './pages/Payment'
 import Trips from './pages/Trips'
 import Register from './pages/Register'
 import Security from './pages/Security'
+import Profile from './pages/Profile'
+
+import {
+  getPreferences,
+  savePreferences
+} from './services/preferencesService'
+
 import './App.css'
-
-function TemporaryProfile() {
-  return (
-    <section className="temporary-page">
-      <h1>Perfil</h1>
-
-      <p>Gerencie a segurança dos seus cartões.</p>
-
-      <div className="security-access-links">
-        <Link to="/bloqueio">
-          <LockKeyhole size={21} />
-          Bloquear ou desbloquear cartão
-        </Link>
-
-        <Link to="/segunda-via">
-          <FileText size={21} />
-          Solicitar segunda via
-        </Link>
-      </div>
-
-      <Link to="/">Voltar para carteira</Link>
-    </section>
-  )
-}
+import './styles/theme.css'
 
 function App() {
+  const [preferences, setPreferences] = useState(getPreferences)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = preferences.theme
+
+    savePreferences(preferences)
+  }, [preferences])
+
   return (
     <BrowserRouter>
       <Routes>
@@ -61,7 +53,12 @@ function App() {
 
           <Route
             path="perfil"
-            element={<TemporaryProfile />}
+            element={
+              <Profile
+                preferences={preferences}
+                onPreferencesChange={setPreferences}
+              />
+            }
           />
         </Route>
 
@@ -93,7 +90,10 @@ function App() {
         <Route
           path="segunda-via"
           element={
-            <Security key="replacement" mode="replacement" />
+            <Security
+              key="replacement"
+              mode="replacement"
+            />
           }
         />
 
