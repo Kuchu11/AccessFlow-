@@ -4,20 +4,51 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+## 🌐 Demonstração online
+
+Explore o AccessFlow e conheça seus três ambientes interativos.
+
+[![Acessar demonstração](https://img.shields.io/badge/Acessar_demonstração-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://accessflow-tau.vercel.app/apresentacao)
+
+| Ambiente | Acesso |
+|---|---|
+| Passageiro | [Carteira digital](https://accessflow-tau.vercel.app/) |
+| Operadora | [Painel operacional](https://accessflow-tau.vercel.app/operadora) |
+| Órgão gestor | [Painel de auditoria](https://accessflow-tau.vercel.app/gestor) |
+
+Não é necessário realizar cadastro ou instalar aplicativos para explorar a demonstração.
 
 ## Sobre o projeto
 
 O AccessFlow é uma plataforma de mobilidade urbana idealizada para transformar o smartphone em uma alternativa digital aos cartões físicos de transporte público.
 
-A proposta surgiu durante minha graduação em Análise e Desenvolvimento de Sistemas na Universidade de Fortaleza (UNIFOR), no semestre 2026.2, a partir da ideia de simplificar a experiência dos passageiros e centralizar diferentes benefícios de transporte em uma única plataforma.
+A proposta surgiu durante minha graduação em Análise e Desenvolvimento de Sistemas na Universidade de Fortaleza (UNIFOR), no semestre 2026.2, a partir da identificação de dificuldades enfrentadas diariamente por passageiros que dependem do transporte público, especialmente estudantes e trabalhadores.
 
 Após a conclusão do projeto acadêmico, desenvolvi individualmente esta versão demonstrativa e interativa, transformando os protótipos e requisitos definidos durante o semestre em interfaces funcionais utilizando React e JavaScript.
 
 ## Problema identificado
 
-A utilização de diferentes cartões físicos de transporte pode dificultar a gestão dos benefícios, a realização de recargas e o acompanhamento das viagens pelos passageiros.
+A dependência de cartões físicos no transporte público gera dificuldades que impactam diretamente a rotina, a mobilidade e o orçamento dos passageiros.
 
-Além disso, a fragmentação das informações representa um desafio para o acompanhamento operacional e a fiscalização dos serviços de mobilidade urbana.
+Um dos principais problemas identificados é a demora na emissão da segunda via dos cartões de transporte em casos de perda, roubo, extravio ou danificação.
+
+Durante o período de espera, que pode se prolongar por semanas ou até meses, estudantes e trabalhadores podem ficar impossibilitados de utilizar seus benefícios de transporte, sendo obrigados a custear suas passagens do próprio bolso para continuar frequentando instituições de ensino e locais de trabalho.
+
+Além disso, outros desafios motivaram a concepção do AccessFlow:
+
+- Burocracia e demora na solicitação e emissão da segunda via de cartões físicos;
+- Prejuízos financeiros durante o período de indisponibilidade dos benefícios de transporte;
+- Necessidade de utilizar diferentes cartões físicos para cada modalidade de benefício;
+- Dependência de pontos físicos para determinadas operações de recarga;
+- Dificuldade no acompanhamento de saldos, gastos e histórico de viagens;
+- Risco de utilização indevida dos cartões em casos de perda ou roubo;
+- Limitações de conectividade durante os deslocamentos;
+- Dependência de processos manuais para determinadas operações de gestão de benefícios;
+- Fragmentação das informações entre passageiros, operadoras e órgãos gestores.
+
+Esses desafios evidenciam a necessidade de uma solução digital integrada que proporcione maior autonomia, praticidade, segurança e continuidade no acesso aos benefícios de transporte.
 
 ## Solução proposta
 
@@ -28,6 +59,16 @@ O AccessFlow propõe uma plataforma integrada que conecta três ambientes:
 - Órgão gestor de mobilidade.
 
 A proposta central é permitir que o celular se torne a própria credencial de embarque, utilizando tecnologias como NFC e QR Code dinâmico.
+
+Além de centralizar diferentes modalidades de transporte em uma única carteira digital, o AccessFlow busca reduzir a dependência de cartões físicos e simplificar processos de recarga, consulta de saldo, bloqueio e recuperação de credenciais.
+
+Um dos principais diferenciais da proposta é a possibilidade de reemissão digital da credencial em casos de perda, roubo ou extravio, com a preservação dos saldos e benefícios associados ao usuário, reduzindo a necessidade de aguardar a fabricação e entrega de uma nova via física.
+
+A concepção original também prevê alternativas de embarque sem conexão com a internet e a utilização de QR Code em dispositivos que não possuem tecnologia NFC, buscando ampliar a inclusão digital e a acessibilidade da solução.
+
+Mais do que digitalizar cartões de transporte, o AccessFlow busca reduzir barreiras que dificultam o acesso diário à mobilidade urbana.
+
+Nesta versão demonstrativa, esses conceitos são representados por interfaces interativas e operações simuladas.
 
 ## Funcionalidades
 
@@ -85,6 +126,7 @@ A proposta central é permitir que o celular se torne a própria credencial de e
 | LocalStorage | Persistência local dos dados |
 | ESLint | Análise e qualidade do código |
 | Git e GitHub | Controle de versionamento |
+| Vercel | Hospedagem e publicação da aplicação |
 
 ## Arquitetura do projeto
 
@@ -115,7 +157,9 @@ src/
 - Divisão do código com Code Splitting;
 - Versionamento incremental com Conventional Commits;
 - Validação de código com ESLint;
-- Restauração dos dados demonstrativos.
+- Restauração dos dados demonstrativos;
+- Publicação da aplicação em ambiente de produção;
+- Configuração de roteamento para aplicações SPA na Vercel.
 
 ## Executando o projeto localmente
 
@@ -185,7 +229,9 @@ Este repositório, por sua vez, apresenta minha implementação individual da ve
 
 O desenvolvimento desta versão teve como objetivo colocar em prática conhecimentos de engenharia de software, desenvolvimento front-end, experiência do usuário, arquitetura de aplicações e controle de versionamento.
 
-Mais do que reproduzir interfaces, busquei transformar uma ideia de produto em uma experiência interativa, demonstrando como a solução poderia funcionar em diferentes contextos da mobilidade urbana.
+Mais do que reproduzir interfaces, busquei transformar uma ideia de produto em uma experiência interativa, demonstrando como a tecnologia poderia contribuir para a redução de problemas reais enfrentados por usuários do transporte público.
+
+O AccessFlow representa também meu interesse em desenvolver soluções tecnológicas que simplifiquem processos, reduzam burocracias e contribuam positivamente para a vida das pessoas.
 
 ## Aviso
 
@@ -193,7 +239,9 @@ Este projeto possui finalidade acadêmica e demonstrativa.
 
 Os dados utilizados são fictícios e armazenados localmente no navegador. Não existe integração real com operadoras de transporte, instituições financeiras ou órgãos públicos.
 
-As operações de embarque, NFC, pagamento, bloqueio remoto e validação de credenciais são simuladas.
+As operações de embarque, NFC, pagamento, bloqueio remoto, recuperação de benefícios, reemissão de credenciais e validação de passagens são simuladas.
+
+Os indicadores institucionais possuem caráter exclusivamente demonstrativo e não representam dados reais de mobilidade urbana.
 
 ## Autor
 
@@ -206,18 +254,5 @@ Graduando em Análise e Desenvolvimento de Sistemas — Universidade de Fortalez
 [GitHub](https://github.com/Kuchu11)
 
 ---
-## 🌐 Demonstração online
-
-Explore o AccessFlow e conheça seus três ambientes interativos.
-
-[![Acessar demonstração](https://img.shields.io/badge/Acessar_demonstração-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://accessflow-tau.vercel.app/apresentacao)
-
-| Ambiente | Acesso |
-|---|---|
-| Passageiro | [Carteira digital](https://accessflow-tau.vercel.app/) |
-| Operadora | [Painel operacional](https://accessflow-tau.vercel.app/operadora) |
-| Órgão gestor | [Painel de auditoria](https://accessflow-tau.vercel.app/gestor) |
-
-Não é necessário realizar cadastro ou instalar aplicativos para explorar a demonstração.
 
 **AccessFlow — O celular é o passe.**
