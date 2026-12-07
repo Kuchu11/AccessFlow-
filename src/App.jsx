@@ -13,6 +13,7 @@ import TicketPurchase from './pages/TicketPurchase'
 import TicketBoarding from './pages/TicketBoarding'
 import Recharge from './pages/Recharge'
 import Payment from './pages/Payment'
+import Trips from './pages/Trips'
 import './App.css'
 
 function TemporaryPage({ title }) {
@@ -34,7 +35,7 @@ function App() {
 
           <Route
             path="viagens"
-            element={<TemporaryPage title="Viagens" />}
+            element={<Trips />}
           />
 
           <Route
