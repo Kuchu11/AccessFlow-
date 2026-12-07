@@ -5,23 +5,38 @@ import {
   Navigate,
   Link
 } from 'react-router-dom'
+import { LockKeyhole, FileText } from 'lucide-react'
 
 import MobileLayout from './layouts/MobileLayout'
+import BoardingAccess from './components/BoardingAccess'
 import Wallet from './pages/Wallet'
-import Boarding from './pages/Boarding'
 import TicketPurchase from './pages/TicketPurchase'
-import TicketBoarding from './pages/TicketBoarding'
 import Recharge from './pages/Recharge'
 import Payment from './pages/Payment'
 import Trips from './pages/Trips'
 import Register from './pages/Register'
+import Security from './pages/Security'
 import './App.css'
 
-function TemporaryPage({ title }) {
+function TemporaryProfile() {
   return (
     <section className="temporary-page">
-      <h1>{title}</h1>
-      <p>Funcionalidade em desenvolvimento.</p>
+      <h1>Perfil</h1>
+
+      <p>Gerencie a segurança dos seus cartões.</p>
+
+      <div className="security-access-links">
+        <Link to="/bloqueio">
+          <LockKeyhole size={21} />
+          Bloquear ou desbloquear cartão
+        </Link>
+
+        <Link to="/segunda-via">
+          <FileText size={21} />
+          Solicitar segunda via
+        </Link>
+      </div>
+
       <Link to="/">Voltar para carteira</Link>
     </section>
   )
@@ -46,7 +61,7 @@ function App() {
 
           <Route
             path="perfil"
-            element={<TemporaryPage title="Perfil" />}
+            element={<TemporaryProfile />}
           />
         </Route>
 
@@ -56,13 +71,8 @@ function App() {
         />
 
         <Route
-          path="embarque/ticket"
-          element={<TicketBoarding />}
-        />
-
-        <Route
           path="embarque/:cardId"
-          element={<Boarding />}
+          element={<BoardingAccess />}
         />
 
         <Route
@@ -73,6 +83,18 @@ function App() {
         <Route
           path="pagamento"
           element={<Payment />}
+        />
+
+        <Route
+          path="bloqueio"
+          element={<Security key="block" mode="block" />}
+        />
+
+        <Route
+          path="segunda-via"
+          element={
+            <Security key="replacement" mode="replacement" />
+          }
         />
 
         <Route
