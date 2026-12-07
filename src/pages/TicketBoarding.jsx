@@ -4,7 +4,7 @@ import { QrCode, Check, X } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import {
   getTickets,
-  useTicket
+  consumeTicket
 } from '../services/ticketService'
 import '../styles/boarding.css'
 import '../styles/tickets.css'
@@ -31,7 +31,7 @@ function TicketBoarding() {
   }, [status, quantity])
 
   function handleApproval() {
-    const result = useTicket()
+    const result = consumeTicket()
 
     setQuantity(result.quantity)
     setStatus(result.approved ? 'approved' : 'denied')
@@ -84,6 +84,7 @@ function TicketBoarding() {
                 fgColor="#171735"
                 bgColor="#FFFFFF"
                 level="M"
+                marginSize={4}
               />
             </div>
 

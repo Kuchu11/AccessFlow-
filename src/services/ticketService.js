@@ -20,7 +20,7 @@ export function purchaseTickets(quantity) {
   return total
 }
 
-export function useTicket() {
+export function consumeTicket() {
   const quantity = getTickets()
 
   if (quantity <= 0) {
