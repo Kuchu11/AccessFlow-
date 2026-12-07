@@ -1,4 +1,5 @@
 import { registerMovement } from './historyService'
+import { isCardBlocked } from './securityService'
 
 const STORAGE_KEY = 'accessflow-tickets'
 
@@ -33,6 +34,14 @@ export function purchaseTickets(quantity) {
 
 export function consumeTicket() {
   const quantity = getTickets()
+
+  if (isCardBlocked('ticket')) {
+    return {
+      approved: false,
+      quantity,
+      message: 'Este cartão está bloqueado.'
+    }
+  }
 
   if (quantity <= 0) {
     return {
