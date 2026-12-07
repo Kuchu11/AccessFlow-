@@ -25,7 +25,9 @@ function TransportCard({ card, expanded, onClick }) {
         <div className="transport-card-footer">
           <div className="card-balance">
             <p>Restam</p>
-            <strong>{card.quantity} passagens</strong>
+            <strong>
+              {card.quantity} {card.quantity === 1 ? 'passagem' : 'passagens'}
+            </strong>
           </div>
 
           <div className="card-identification">
