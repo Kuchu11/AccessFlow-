@@ -1,4 +1,4 @@
-import { Wifi, QrCode } from 'lucide-react'
+import { Wifi, QrCode, LockKeyhole } from 'lucide-react'
 
 function TransportCard({ card, expanded, onClick }) {
   return (
@@ -10,11 +10,18 @@ function TransportCard({ card, expanded, onClick }) {
     >
       <div className="transport-card-header">
         <div>
-          <p>{card.institution}</p>
+          <p>
+            {card.blocked
+              ? 'Cartão bloqueado'
+              : card.institution}
+          </p>
+
           <h2>{card.name}</h2>
         </div>
 
-        {card.type === 'nfc' ? (
+        {card.blocked ? (
+          <LockKeyhole size={24} />
+        ) : card.type === 'nfc' ? (
           <Wifi size={24} className="nfc-icon" />
         ) : (
           <QrCode size={24} />
@@ -25,8 +32,11 @@ function TransportCard({ card, expanded, onClick }) {
         <div className="transport-card-footer">
           <div className="card-balance">
             <p>Restam</p>
+
             <strong>
-              {card.quantity} {card.quantity === 1 ? 'passagem' : 'passagens'}
+              {card.quantity} {card.quantity === 1
+                ? 'passagem'
+                : 'passagens'}
             </strong>
           </div>
 
