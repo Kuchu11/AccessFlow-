@@ -11,23 +11,15 @@ import Wallet from './pages/Wallet'
 import Boarding from './pages/Boarding'
 import TicketPurchase from './pages/TicketPurchase'
 import TicketBoarding from './pages/TicketBoarding'
+import Recharge from './pages/Recharge'
+import Payment from './pages/Payment'
 import './App.css'
 
 function TemporaryPage({ title }) {
   return (
     <section className="temporary-page">
       <h1>{title}</h1>
-
       <p>Funcionalidade em desenvolvimento.</p>
-
-      {title === 'Recarga' && (
-        <p>
-          <Link to="/passagens">
-            Comprar passagens avulsas
-          </Link>
-        </p>
-      )}
-
       <Link to="/">Voltar para carteira</Link>
     </section>
   )
@@ -47,7 +39,7 @@ function App() {
 
           <Route
             path="recarga"
-            element={<TemporaryPage title="Recarga" />}
+            element={<Recharge />}
           />
 
           <Route
@@ -74,6 +66,11 @@ function App() {
         <Route
           path="passagens"
           element={<TicketPurchase />}
+        />
+
+        <Route
+          path="pagamento"
+          element={<Payment />}
         />
 
         <Route
