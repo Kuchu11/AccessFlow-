@@ -1,5 +1,6 @@
-import { registerMovement } from './historyService'
-import { isCardBlocked } from './securityService'
+import { registerMovement } from './historyService.js'
+import { isCardBlocked } from './securityService.js'
+import { formatCurrency } from './currencyService.js'
 
 const STORAGE_KEY = 'accessflow-balances'
 
@@ -17,11 +18,22 @@ const cardNames = {
 }
 
 export function getBalances() {
-  const stored = localStorage.getItem(STORAGE_KEY)
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY))
 
-  return stored
-    ? { ...initialBalances, ...JSON.parse(stored) }
-    : { ...initialBalances }
+    return Object.fromEntries(
+      Object.entries(initialBalances).map(([key, initialValue]) => {
+        const value = stored?.[key]
+        const valid = Number.isSafeInteger(value) &&
+          value >= 0 &&
+          (key !== 'student' || value <= initialBalances.student)
+
+        return [key, valid ? value : initialValue]
+      })
+    )
+  } catch {
+    return { ...initialBalances }
+  }
 }
 
 export function validateBoarding(cardId) {
@@ -81,7 +93,13 @@ export function rechargeCard(cardId, amount) {
     ? 'studentCredit'
     : 'single'
 
-  balances[key] += amount
+  const total = balances[key] + amount
+
+  if (!Number.isSafeInteger(total)) {
+    return false
+  }
+
+  balances[key] = total
 
   localStorage.setItem(
     STORAGE_KEY,
@@ -103,8 +121,5 @@ export function formatBalance(cardId, balance) {
     return `${balance} de 2`
   }
 
-  return (balance / 100).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  })
+  return formatCurrency(balance)
 }

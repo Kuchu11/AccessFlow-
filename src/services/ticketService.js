@@ -1,5 +1,6 @@
-import { registerMovement } from './historyService'
-import { isCardBlocked } from './securityService'
+import { registerMovement } from './historyService.js'
+import { isCardBlocked } from './securityService.js'
+export { formatCurrency } from './currencyService.js'
 
 const STORAGE_KEY = 'accessflow-tickets'
 
@@ -8,15 +9,23 @@ export const TICKET_PRICE = 540
 export function getTickets() {
   const stored = localStorage.getItem(STORAGE_KEY)
 
-  return stored === null ? 2 : Number(stored)
+  const quantity = typeof stored === 'string' && /^\d+$/.test(stored)
+    ? Number(stored)
+    : NaN
+
+  return Number.isSafeInteger(quantity) && quantity >= 0 ? quantity : 2
 }
 
 export function purchaseTickets(quantity) {
   if (![1, 2, 5, 10].includes(quantity)) {
-    return getTickets()
+    return null
   }
 
   const total = getTickets() + quantity
+
+  if (!Number.isSafeInteger(total)) {
+    return null
+  }
 
   localStorage.setItem(STORAGE_KEY, String(total))
 
@@ -68,11 +77,4 @@ export function consumeTicket() {
     approved: true,
     quantity: remaining
   }
-}
-
-export function formatCurrency(value) {
-  return (value / 100).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  })
 }
