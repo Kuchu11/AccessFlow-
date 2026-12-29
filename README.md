@@ -1,5 +1,7 @@
 # AccessFlow — O celular é o passe. 🚌
 
+**Português (BR)** | [English](README.en.md)
+
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -163,6 +165,8 @@ src/
 
 ## Executando o projeto localmente
 
+Pré-requisitos: Git, Node.js 24 LTS e npm. O ambiente foi validado com Node.js 24.24.0 e npm 11.21.3.
+
 Clone o repositório:
 
 ```bash
@@ -178,7 +182,7 @@ cd AccessFlow-
 Instale as dependências:
 
 ```bash
-npm install
+npm ci
 ```
 
 Execute a aplicação:
@@ -187,9 +191,18 @@ Execute a aplicação:
 npm run dev
 ```
 
-Acesse a página de apresentação:
+Acesse a [apresentação local](http://localhost:5173/apresentacao). Se a porta padrão estiver ocupada, use a URL exibida pelo Vite.
 
-http://localhost:5173/apresentacao
+Verifique o código e gere o build:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
+O projeto não depende de backend, banco de dados remoto ou chaves de API para executar a demonstração.
 
 ## Ambientes da aplicação
 
@@ -243,11 +256,19 @@ As operações de embarque, NFC, pagamento, bloqueio remoto, recuperação de be
 
 Os indicadores institucionais possuem caráter exclusivamente demonstrativo e não representam dados reais de mobilidade urbana.
 
+## Como contribuir
+
+Sugestões e correções são bem-vindas. Antes de abrir uma issue ou pull request, consulte o [guia de contribuição](CONTRIBUTING.md) e o [roadmap](ROADMAP.md). Utilize somente dados fictícios e preserve a identidade visual, as rotas e os fluxos existentes. Para relatar problemas de segurança, veja [SECURITY.md](SECURITY.md).
+
+## Licença
+
+A licença MIT está em avaliação; ainda não foi aplicada ao repositório. Até que uma licença seja publicada, esta documentação não concede direitos adicionais de uso ou redistribuição. As dependências, marcas e materiais de terceiros mantêm suas próprias condições. A documentação acadêmica original tem autoria compartilhada e está em repositório separado. Veja [Autoria e atribuições](ATTRIBUTION.md).
+
 ## Autor
 
 **Wesley Campelo**
 
-Idealizador do AccessFlow e desenvolvedor desta versão demonstrativa.
+Desenvolvedor e mantenedor desta versão demonstrativa individual, baseada na concepção acadêmica desenvolvida em equipe.
 
 Graduando em Análise e Desenvolvimento de Sistemas — Universidade de Fortaleza (UNIFOR).
 
