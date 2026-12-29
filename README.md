@@ -262,7 +262,7 @@ Sugestões e correções são bem-vindas. Antes de abrir uma issue ou pull reque
 
 ## Licença
 
-A licença MIT está em avaliação; ainda não foi aplicada ao repositório. Até que uma licença seja publicada, esta documentação não concede direitos adicionais de uso ou redistribuição. As dependências, marcas e materiais de terceiros mantêm suas próprias condições. A documentação acadêmica original tem autoria compartilhada e está em repositório separado. Veja [Autoria e atribuições](ATTRIBUTION.md).
+O código autoral desta implementação individual e os materiais próprios cuja titularidade foi confirmada por Wesley Campelo são licenciados sob a [licença MIT](LICENSE). A licença não abrange materiais acadêmicos de autoria compartilhada, marcas, dependências ou recursos de terceiros, que mantêm seus termos e créditos originais. Veja [Autoria e atribuições](ATTRIBUTION.md).
 
 ## Autor
 

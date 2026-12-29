@@ -115,7 +115,7 @@ This is an educational demonstration, not a production transit or payment system
 
 ## License
 
-The MIT License is under review and has not been applied to the repository yet. Until a license is published, this documentation grants no additional rights to use or redistribute the code. Third-party dependencies, materials and trademarks retain their own terms. The original academic materials are team-authored and maintained separately. See [Authorship and attribution](ATTRIBUTION.md).
+The original code and owned materials of this individual implementation are licensed under the [MIT License](LICENSE), as authorized by Wesley Campelo. Shared academic materials, third-party dependencies, assets and trademarks are excluded and retain their own terms and attribution. See [Authorship and attribution](ATTRIBUTION.md).
 
 ## Maintainer
 

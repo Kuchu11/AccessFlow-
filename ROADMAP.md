@@ -1,6 +1,6 @@
 # Roadmap | Roteiro de evolução
 
-O AccessFlow continuará sendo uma demonstração acadêmica pública em preparação para código aberto. Este roteiro indica prioridades propostas, não prazos ou funcionalidades garantidas.
+O AccessFlow continuará sendo uma demonstração acadêmica de código aberto. Este roteiro indica prioridades propostas, não prazos ou funcionalidades garantidas.
 
 ## 0.1 — Base demonstrativa confiável
 - [x] Recuperar dados locais inválidos sem quebrar a carteira.
