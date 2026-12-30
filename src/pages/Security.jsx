@@ -131,7 +131,7 @@ function Security({ mode = 'block' }) {
           <input
             id="security-email"
             type="text"
-            value="demo@accessflow.test"
+            value="demo@example.com"
             readOnly
           />
 
@@ -150,7 +150,7 @@ function Security({ mode = 'block' }) {
             <ShieldCheck size={21} />
 
             <p>
-              Ambiente demonstrativo com credenciais fictícias.
+              Credenciais fictícias apenas para a demonstração. Nenhum login real é realizado.
             </p>
           </div>
 

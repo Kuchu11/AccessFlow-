@@ -2,12 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import { ChevronLeft, CreditCard } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
-import { rechargeCard } from '../services/boardingService'
-import {
-  purchaseTickets,
-  formatCurrency,
-  TICKET_PRICE
-} from '../services/ticketService'
+import { formatCurrency } from '../services/ticketService'
+import { confirmPayment, isValidPayment } from '../services/paymentService'
 import '../styles/recharge.css'
 
 function PaymentScreen({ payment }) {
@@ -64,19 +60,13 @@ function PaymentScreen({ payment }) {
 
     confirmed.current = true
 
-    if (isTicket) {
-      purchaseTickets(payment.quantity)
-      navigate('/embarque/ticket', { replace: true })
-      return
-    }
-
-    if (rechargeCard(payment.cardId, payment.amount)) {
-      navigate('/recarga', { replace: true })
+    if (confirmPayment(payment)) {
+      navigate(isTicket ? '/embarque/ticket' : '/recarga', { replace: true })
       return
     }
 
     confirmed.current = false
-    setError('Não foi possível realizar a recarga.')
+    setError('Não foi possível confirmar o pagamento.')
   }
 
   return (
@@ -165,26 +155,7 @@ function PaymentScreen({ payment }) {
 function Payment() {
   const { state: payment } = useLocation()
 
-  if (
-    !payment ||
-    !Number.isSafeInteger(payment.amount) ||
-    !['pix', 'card'].includes(payment.method)
-  ) {
-    return <Navigate to="/recarga" replace />
-  }
-
-  const validTicket =
-    payment.kind === 'ticket' &&
-    [1, 2, 5, 10].includes(payment.quantity) &&
-    payment.amount === payment.quantity * TICKET_PRICE &&
-    payment.method === 'pix'
-
-  const validRecharge =
-    payment.kind === 'recharge' &&
-    ['student', 'single'].includes(payment.cardId) &&
-    payment.amount >= 500
-
-  if (!validTicket && !validRecharge) {
+  if (!isValidPayment(payment)) {
     return <Navigate to="/recarga" replace />
   }
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { QrCode, ChevronRight } from 'lucide-react'
 import { getBalances } from '../services/boardingService'
-import { formatCurrency } from '../services/ticketService'
+import { formatCurrency, parseCurrency } from '../services/currencyService'
 import '../styles/recharge.css'
 
 const amounts = [2000, 5000, 10000]
@@ -31,7 +31,7 @@ function Recharge() {
   ]
 
   const amount = customAmount.trim() !== ''
-    ? Math.round(Number(customAmount.replace(',', '.')) * 100)
+    ? parseCurrency(customAmount)
     : selectedAmount
 
   const validAmount = Number.isSafeInteger(amount) && amount >= 500
@@ -138,7 +138,7 @@ function Recharge() {
             onChange={event => {
               const value = event.target.value
 
-              if (/^\d{0,7}([,.]\d{0,2})?$/.test(value)) {
+              if (/^\d*([,.]\d{0,2})?$/.test(value)) {
                 setCustomAmount(value)
               }
             }}

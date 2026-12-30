@@ -54,7 +54,7 @@ function Profile({ preferences, onPreferencesChange }) {
 
         <div className="profile-identity">
           <h1>Cynthia Alves</h1>
-          <p>CPF •••.•••.•••-••</p>
+          <p>Perfil fictício · CPF •••.•••.•••-••</p>
         </div>
       </header>
 
